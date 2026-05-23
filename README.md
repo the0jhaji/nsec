@@ -34,6 +34,7 @@ nsec/
 ## Tech Stack
 
 ### Backend
+
 - **Node.js** - JavaScript runtime
 - **Express.js** - Web framework
 - **MongoDB** - NoSQL database
@@ -41,6 +42,7 @@ nsec/
 - **Nodemon** - Development auto-reload
 
 ### Frontend
+
 - **React 18** - UI framework
 - **Vite** - Build tool
 - **React Router** - Client-side routing
@@ -50,6 +52,7 @@ nsec/
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js v16+ and npm
 - MongoDB (local or cloud)
 - Git
@@ -57,20 +60,25 @@ nsec/
 ### Backend Setup
 
 1. **Navigate to backend folder**
+
    ```bash
    cd backend
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Configure environment variables**
+
    ```bash
    cp .env.example .env
    ```
+
    Edit `.env` and add your MongoDB connection string:
+
    ```env
    MONGODB_URI=mongodb://localhost:27017/elsevier_journals
    PORT=5000
@@ -78,6 +86,7 @@ nsec/
    ```
 
 4. **Start the server**
+
    ```bash
    # Development mode (with auto-reload)
    npm run dev
@@ -91,16 +100,19 @@ nsec/
 ### Frontend Setup
 
 1. **Navigate to frontend folder**
+
    ```bash
    cd frontend
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Start development server**
+
    ```bash
    npm run dev
    ```
@@ -108,6 +120,7 @@ nsec/
    Frontend will run on `http://localhost:3000`
 
 4. **Build for production**
+
    ```bash
    npm run build
    ```
@@ -119,6 +132,7 @@ nsec/
 ### Base URL: `http://localhost:5000/api/v1`
 
 #### Journals
+
 - `GET /journals` - Get all journals (paginated)
 - `GET /journals/:id` - Get journal by ID
 - `GET /journals/issn/:issn` - Get journal by ISSN
@@ -129,17 +143,21 @@ nsec/
 - `DELETE /journals/:id` - Delete journal
 
 #### Search & Statistics
+
 - `GET /journals/search?q=query` - Search journals
 - `GET /journals/stats` - Get database statistics
 
 #### Health
+
 - `GET /health` - Check API status
 
 ### Query Parameters
+
 - `page` (default: 1) - Page number for pagination
 - `limit` (default: 20) - Items per page
 
 ### Response Format
+
 ```json
 {
   "success": true,
@@ -156,6 +174,7 @@ nsec/
 ## Features
 
 ### Frontend
+
 - ✅ Responsive design (mobile, tablet, desktop)
 - ✅ Home page with statistics and featured journals
 - ✅ Journals list with pagination
@@ -167,6 +186,7 @@ nsec/
 - ✅ Light and clean UI
 
 ### Backend
+
 - ✅ RESTful API endpoints
 - ✅ MongoDB integration
 - ✅ CORS enabled for frontend
@@ -189,6 +209,7 @@ All components adapt to screen size automatically using Tailwind CSS.
 ## Database Schema
 
 ### journals collection
+
 ```javascript
 {
   _id: ObjectId,
@@ -204,6 +225,7 @@ All components adapt to screen size automatically using Tailwind CSS.
 ```
 
 ### categories collection (optional)
+
 ```javascript
 {
   _id: ObjectId,
@@ -225,6 +247,7 @@ To import the Elsevier journals data from the Excel file:
 ## Environment Variables
 
 ### Backend (.env)
+
 ```env
 MONGODB_URI=mongodb://localhost:27017/elsevier_journals
 MONGODB_ATLAS_URI=
@@ -235,6 +258,7 @@ API_VERSION=v1
 ```
 
 ### Frontend (.env.local) - Optional
+
 ```env
 VITE_API_URL=http://localhost:5000/api/v1
 ```
@@ -242,11 +266,13 @@ VITE_API_URL=http://localhost:5000/api/v1
 ## Development
 
 ### Backend Development
+
 - Hot reload with Nodemon
 - API testing with curl or Postman
 - MongoDB Compass for database inspection
 
 ### Frontend Development
+
 - Hot module replacement (HMR) with Vite
 - React DevTools for debugging
 - Responsive design testing in DevTools
@@ -254,6 +280,7 @@ VITE_API_URL=http://localhost:5000/api/v1
 ## Building for Production
 
 ### Backend
+
 ```bash
 cd backend
 npm install --production
@@ -261,6 +288,7 @@ NODE_ENV=production node src/server.js
 ```
 
 ### Frontend
+
 ```bash
 cd frontend
 npm run build
@@ -270,11 +298,13 @@ npm run build
 ## Deployment
 
 ### Backend Deployment Options
+
 - Heroku, Railway, Render, DigitalOcean
 - Environment variables configuration required
 - MongoDB Atlas for cloud database
 
 ### Frontend Deployment Options
+
 - Vercel, Netlify, GitHub Pages
 - Build outputs in `dist/` folder
 - Update `CORS_ORIGIN` in backend for production URL

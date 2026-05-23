@@ -1,11 +1,13 @@
 # API Documentation
 
 ## Base URL
+
 ```
 http://localhost:5000/api/v1
 ```
 
 ## Authentication
+
 Currently no authentication required. Add JWT in future if needed.
 
 ---
@@ -13,17 +15,20 @@ Currently no authentication required. Add JWT in future if needed.
 ## Journals Endpoints
 
 ### List All Journals
+
 ```http
 GET /journals?page=1&limit=20
 ```
 
 **Query Parameters:**
+
 - `page` (number, optional): Page number (default: 1)
 - `limit` (number, optional): Items per page (default: 20)
 - `subject` (string, optional): Filter by subject collection
 - `level` (string, optional): Filter by secondary level
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -52,32 +57,40 @@ GET /journals?page=1&limit=20
 ---
 
 ### Get Journal by ID
+
 ```http
 GET /journals/:id
 ```
 
 **Path Parameters:**
+
 - `id` (string): MongoDB ObjectId
 
 **Response:**
+
 ```json
 {
   "success": true,
-  "data": { /* journal object */ }
+  "data": {
+    /* journal object */
+  }
 }
 ```
 
 ---
 
 ### Get Journal by ISSN
+
 ```http
 GET /journals/issn/:issn
 ```
 
 **Path Parameters:**
+
 - `issn` (string): International Standard Serial Number
 
 **Example:**
+
 ```
 GET /journals/issn/1570-8705
 ```
@@ -85,18 +98,22 @@ GET /journals/issn/1570-8705
 ---
 
 ### Get Journals by Subject
+
 ```http
 GET /journals/subject/:subject?page=1&limit=20
 ```
 
 **Path Parameters:**
+
 - `subject` (string): Subject collection name
 
 **Query Parameters:**
+
 - `page` (number): Page number
 - `limit` (number): Items per page
 
 **Example:**
+
 ```
 GET /journals/subject/Computer%20Science?page=1&limit=10
 ```
@@ -104,14 +121,17 @@ GET /journals/subject/Computer%20Science?page=1&limit=10
 ---
 
 ### Get Journals by Secondary Level
+
 ```http
 GET /journals/level/:level?page=1&limit=20
 ```
 
 **Path Parameters:**
+
 - `level` (string): Secondary level category
 
 **Example:**
+
 ```
 GET /journals/level/Artificial%20Intelligence?page=1&limit=10
 ```
@@ -119,24 +139,30 @@ GET /journals/level/Artificial%20Intelligence?page=1&limit=10
 ---
 
 ### Search Journals
+
 ```http
 GET /journals/search?q=query
 ```
 
 **Query Parameters:**
+
 - `q` (string, required): Search query (searches title, ISSN, productId)
 
 **Response:**
+
 ```json
 {
   "success": true,
-  "data": [ /* matching journals */ ]
+  "data": [
+    /* matching journals */
+  ]
 }
 ```
 
 ---
 
 ### Create Journal
+
 ```http
 POST /journals
 Content-Type: application/json
@@ -152,20 +178,25 @@ Content-Type: application/json
 ```
 
 **Required Fields:**
+
 - `issn`: Must be unique
 - `title`: Journal name
 
 **Response:** (201 Created)
+
 ```json
 {
   "success": true,
-  "data": { /* created journal */ }
+  "data": {
+    /* created journal */
+  }
 }
 ```
 
 ---
 
 ### Update Journal
+
 ```http
 PUT /journals/:id
 Content-Type: application/json
@@ -177,21 +208,26 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
-  "data": { /* updated journal */ }
+  "data": {
+    /* updated journal */
+  }
 }
 ```
 
 ---
 
 ### Delete Journal
+
 ```http
 DELETE /journals/:id
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -204,11 +240,13 @@ DELETE /journals/:id
 ## Statistics & Analytics
 
 ### Get Database Statistics
+
 ```http
 GET /journals/stats
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -239,11 +277,13 @@ GET /journals/stats
 ## Health Check
 
 ### API Health
+
 ```http
 GET /health
 ```
 
 **Response:**
+
 ```json
 {
   "status": "API is running",
@@ -256,6 +296,7 @@ GET /health
 ## Error Responses
 
 ### Bad Request (400)
+
 ```json
 {
   "success": false,
@@ -264,6 +305,7 @@ GET /health
 ```
 
 ### Conflict (409)
+
 ```json
 {
   "success": false,
@@ -272,6 +314,7 @@ GET /health
 ```
 
 ### Not Found (404)
+
 ```json
 {
   "success": false,
@@ -280,6 +323,7 @@ GET /health
 ```
 
 ### Internal Server Error (500)
+
 ```json
 {
   "success": false,
@@ -290,6 +334,7 @@ GET /health
 ---
 
 ## Rate Limiting
+
 Currently no rate limiting. Can be added with express-rate-limit middleware.
 
 ---
@@ -303,6 +348,7 @@ GET /journals?page=2&limit=50
 ```
 
 **Pagination Response:**
+
 ```json
 {
   "pagination": {
@@ -377,8 +423,8 @@ Import this into Postman as a collection:
           "host": ["{{base_url}}"],
           "path": ["journals"],
           "query": [
-            {"key": "page", "value": "1"},
-            {"key": "limit", "value": "20"}
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "20" }
           ]
         }
       }
