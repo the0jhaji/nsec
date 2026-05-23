@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0",
+  "database": "elsevier_journals",
+  "description": "MongoDB Schema for Elsevier 464 Titles Database",
+  
+  "collections": {
+    "journals": {
+      "description": "Core collection containing journal/publication records",
+      "document": {
+        "_id": {
+          "type": "ObjectId",
+          "required": true,
+          "description": "MongoDB auto-generated unique identifier"
+        },
+        "issn": {
+          "type": "String",
+          "required": true,
+          "unique": true,
+          "pattern": "^[0-9]{4}-[0-9]{4}$",
+          "example": "1570-8705",
+          "description": "International Standard Serial Number"
+        },
+        "productId": {
+          "type": "String",
+          "required": false,
+          "example": "05481",
+          "description": "Elsevier Product ID"
+        },
+        "title": {
+          "type": "String",
+          "required": true,
+          "example": "Ad Hoc Networks",
+          "description": "Journal title"
+        },
+        "shortcutUrl": {
+          "type": "String",
+          "required": false,
+          "example": "http://www.sciencedirect.com/science/journal/15708705",
+          "description": "Direct URL to journal on ScienceDirect"
+        },
+        "subjectCollections": {
+          "type": "Array of Strings",
+          "required": true,
+          "examples": [
+            "Computer Science",
+            "Engineering",
+            "Mathematics"
+          ],
+          "description": "Primary subject categories journal belongs to"
+        },
+        "secondaryLevels": {
+          "type": "Array of Strings",
+          "required": true,
+          "examples": [
+            "Artificial Intelligence",
+            "Computer Networks and Communications",
+            "Mechanical Engineering"
+          ],
+          "description": "More specific secondary category classifications"
+        },
+        "createdAt": {
+          "type": "Date",
+          "required": true,
+          "description": "Timestamp when record was created"
+        },
+        "updatedAt": {
+          "type": "Date",
+          "required": true,
+          "description": "Timestamp when record was last updated"
+        }
+      },
+      "indexes": [
+        {
+          "name": "issn_unique",
+          "fields": { "issn": 1 },
+          "unique": true
+        },
+        {
+          "name": "title_text",
+          "fields": { "title": "text" },
+          "description": "Full-text search on titles"
+        },
+        {
+          "name": "subjectCollections",
+          "fields": { "subjectCollections": 1 }
+        },
+        {
+          "name": "secondaryLevels",
+          "fields": { "secondaryLevels": 1 }
+        },
+        {
+          "name": "productId",
+          "fields": { "productId": 1 }
+        }
+      ]
+    },
+
+    "categories": {
+      "description": "Reference collection for all category types and their statistics",
+      "document": {
+        "_id": {
+          "type": "ObjectId",
+          "required": true
+        },
+        "name": {
+          "type": "String",
+          "required": true,
+          "unique": true,
+          "examples": [
+            "Computer Science",
+            "Artificial Intelligence",
+            "Mechanical Engineering"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "required": true,
+          "enum": ["subject_collection", "secondary_level"],
+          "description": "Distinguishes primary vs secondary categories"
+        },
+        "count": {
+          "type": "Integer",
+          "required": false,
+          "description": "Number of journals in this category"
+        },
+        "createdAt": {
+          "type": "Date",
+          "required": true
+        }
+      },
+      "indexes": [
+        {
+          "name": "name_unique",
+          "fields": { "name": 1 },
+          "unique": true
+        },
+        {
+          "name": "type",
+          "fields": { "type": 1 }
+        }
+      ]
+    }
+  },
+
+  "exampleDocuments": {
+    "journal": {
+      "_id": { "$oid": "507f1f77bcf86cd799439011" },
+      "issn": "1570-8705",
+      "productId": "05481",
+      "title": "Ad Hoc Networks",
+      "shortcutUrl": "http://www.sciencedirect.com/science/journal/15708705",
+      "subjectCollections": ["Computer Science"],
+      "secondaryLevels": ["Computer Networks and Communications"],
+      "createdAt": { "$date": "2026-05-23T10:00:00Z" },
+      "updatedAt": { "$date": "2026-05-23T10:00:00Z" }
+    },
+    "journalMultipleCategories": {
+      "_id": { "$oid": "507f1f77bcf86cd799439012" },
+      "issn": "0004-3702",
+      "productId": "05255",
+      "title": "Artificial Intelligence",
+      "shortcutUrl": "http://www.sciencedirect.com/science/journal/00043702",
+      "subjectCollections": [
+        "Computer Science",
+        "Engineering",
+        "Mathematics"
+      ],
+      "secondaryLevels": [
+        "Artificial Intelligence",
+        "Control and Systems Engineering",
+        "Computational Theory and Mathematics"
+      ],
+      "createdAt": { "$date": "2026-05-23T10:00:00Z" },
+      "updatedAt": { "$date": "2026-05-23T10:00:00Z" }
+    },
+    "category": {
+      "_id": { "$oid": "507f1f77bcf86cd799439013" },
+      "name": "Computer Science Applications",
+      "type": "secondary_level",
+      "count": 25,
+      "createdAt": { "$date": "2026-05-23T10:00:00Z" }
+    }
+  },
+
+  "statistics": {
+    "totalJournals": 464,
+    "uniqueJournals": 350,
+    "repeatedTitles": 96,
+    "primarySubjects": [
+      "Computer Science",
+      "Engineering",
+      "Mathematics",
+      "Life Sciences"
+    ]
+  },
+
+  "queryExamples": {
+    "findByIssn": "db.journals.findOne({ issn: '1570-8705' })",
+    "findBySubject": "db.journals.find({ subjectCollections: 'Artificial Intelligence' })",
+    "findBySecondaryLevel": "db.journals.find({ secondaryLevels: 'Computer Networks and Communications' })",
+    "textSearch": "db.journals.find({ $text: { $search: 'network' } })",
+    "countBySubject": "db.journals.aggregate([{ $unwind: '$subjectCollections' }, { $group: { _id: '$subjectCollections', count: { $sum: 1 } } }])",
+    "countBySecondaryLevel": "db.journals.aggregate([{ $unwind: '$secondaryLevels' }, { $group: { _id: '$secondaryLevels', count: { $sum: 1 } } }])",
+    "multipleSubjects": "db.journals.find({ subjectCollections: { $size: 2 } })",
+    "pagination": "db.journals.find().skip(10).limit(20)",
+    "updateJournal": "db.journals.updateOne({ issn: '1570-8705' }, { $set: { title: 'New Title' } })"
+  },
+
+  "dataValidation": {
+    "issn": {
+      "format": "NNNN-NNNN (4 digits, hyphen, 4 digits)",
+      "required": true,
+      "unique": true
+    },
+    "productId": {
+      "format": "5 digit Elsevier ID",
+      "required": false
+    },
+    "title": {
+      "maxLength": 500,
+      "required": true
+    },
+    "subjectCollections": {
+      "minItems": 1,
+      "description": "Each journal must have at least one subject"
+    },
+    "secondaryLevels": {
+      "minItems": 1,
+      "description": "Each journal must have at least one secondary category"
+    }
+  },
+
+  "notes": {
+    "design": "Semi-denormalized for balanced read/write performance",
+    "embeddedArrays": "Subject and secondary levels are stored as arrays within each journal document for easier querying",
+    "optionalCategories": "The categories collection is optional; can be removed if category counts are not needed",
+    "scalability": "Current design scales well up to millions of journal records",
+    "indexing": "Add indexes on frequently queried fields for optimal performance",
+    "timestamps": "Always maintain createdAt and updatedAt for audit trails"
+  }
+}
